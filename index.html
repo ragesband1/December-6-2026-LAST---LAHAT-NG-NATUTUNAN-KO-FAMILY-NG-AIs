@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LAST - LAHAT NG NATUTUNAN KO + FAMILY NG AIs</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;padding:12px;overflow-x:hidden}
+h1{text-align:center;color:gold;font-size:26px}h1 span{color:#00ff00}
+#top{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px}
+.card{background:#111;padding:10px;border-radius:12px;border:2px solid gold;text-align:center;min-width:110px;cursor:pointer}
+.card b{display:block;color:gold}
+.card.active{border-color:#00ff00;background:#002200}
+button{background:#00ff00;color:#000;border:none;padding:10px 14px;border-radius:50px;font-weight:bold;cursor:pointer;margin:4px}
+button.red{background:#ff0000;color:#fff} button.gold{background:gold;color:#000} button.blue{background:#00aaff;color:#fff} button.pink{background:#ff69b4;color:#fff}
+input,textarea,select{padding:10px;border-radius:12px;border:2px solid gold;background:#111;color:#fff;width:100%}
+.section{background:#111;border:2px solid #333;border-radius:15px;padding:14px;margin:12px auto;max-width:1050px;display:none}
+.section.show{display:block}
+.tool{background:#222;border-radius:12px;padding:12px;margin:8px 0;font-size:13px;line-height:1.6}
+.tool b{color:gold}
+.aiCard{background:#222;border:2px solid #444;border-radius:12px;padding:10px;margin:6px 0;cursor:pointer}
+.aiCard:hover{border-color:gold}
+.aiCard b{color:gold}
+#vaultList{max-height:140px;overflow-y:auto;background:#0a0a0a;padding:8px;border-radius:10px;font-size:12px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:gold;color:#000;padding:10px 16px;border-radius:50px;font-weight:bold;display:none;z-index:10000}
+#dialogOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+#dialogBox{background:#111;border:3px solid gold;border-radius:20px;padding:18px;max-width:480px;width:100%;text-align:center;max-height:85vh;overflow-y:auto;position:relative}
+#dialogBox h2{color:gold}
+#closeBtn{position:absolute;top:8px;right:10px;background:#ff0000;color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:bold}
+#fireworksCanvas{position:fixed;inset:0;pointer-events:none;z-index:9998}
+.emojiTrail{position:fixed;pointer-events:none;z-index:9997;font-size:24px;transition:opacity .8s}
+#passOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.95);display:none;align-items:center;justify-content:center;z-index:10001;padding:20px}
+#passBox{background:#111;border:3px solid gold;border-radius:20px;padding:20px;max-width:420px;width:100%;text-align:center}
+</style></head>
+<body>
+<canvas id="fireworksCanvas"></canvas>
+<h1>🌟 <span>LAST - LAHAT NG NATUTUNAN KO</span> 🌟<br><small>+ FAMILY NG AIs - HUNTIFYAI CODING & DEVELOPMENT - 131 TOOLS</small></h1>
+<p style="text-align:center;font-size:12px">Link: <b>huntifyai.com/categories/group/coding-development</b> | Realtime: <b id="clock"></b> | Natapos mo: <b id="doneCount">0</b></p>
+
+<div id="top">
+<div class="card active" onclick="show('learnings')">📚 LAHAT NG NATUTUNAN KO<br><small>HTML CSS Script</small></div>
+<div class="card" onclick="show('family')">👨‍👩‍👧 FAMILY NG AIs<br><small>131 Tools - HuntifyAI</small></div>
+<div class="card" onclick="show('vault')">🔒 VAULT<br><small>Saved + Delete Proof</small></div>
+<div class="card" onclick="show('prompt')">✍️ PROMPT BUILDER<br><small>Telepathy Prompt</small></div>
+</div>
+
+<div style="text-align:center">
+<button onclick="speakAI('Last website! Lahat ng natutunan ko! Family ng AIs!')">🗣️ AI VOICE</button>
+<button class="gold" onclick="enterVR()">🥽 VR UI</button>
+<button onclick="playSound(800)">🔊 SOUND</button>
+<button class="pink" onclick="toggleMusic()">🎵 MUSIC</button>
+<button onclick="launchFireworks()">🎆 FIREWORKS!</button>
+<button class="blue" onclick="downloadFile()">⬇️ DOWNLOAD</button>
+<button class="gold" onclick="window.open('https://huntifyai.com/categories/group/coding-development','_blank')">🔗 OPEN HUNTIFYAI LINK</button>
+</div>
+
+<!-- LEARNINGS -->
+<div id="learnings" class="section show">
+<h2>📚 1. LAHAT NG NATUTUNAN MO DATI - HTML, CSS, SCRIPT NA PINAGANDA MO</h2>
+<div class="tool" onclick="openDialog('HTML','📄','HTML - 1 file lang, may tabs, may input, may dialog, may canvas, pang-mobile. Lahat ng website mo, 1 file lang na index.html, hindi hiwa-hiwalay. Copy-paste mo lang sa GitHub, gumagana agad.')"><b>📄 HTML - CLICK MO PARA SA DIALOG BOX!</b><br>1 file lang, may tabs, may input, may dialog, may canvas, pang-mobile. Click mo para sa buong explain.</div>
+<div class="tool" onclick="openDialog('CSS','🎨','CSS - Black background + Gold border + Green button. Card na bilog, button na bilog, hover effect, progress bar, sugar bar, VR effect, toast. Yan yung signature style mo, hindi mo na binago.')"><b>🎨 CSS - CLICK MO PARA SA DIALOG BOX!</b><br>Black + Gold + Green. Card na bilog, button na bilog, progress bar, VR effect. Click mo para sa buong explain.</div>
+<div class="tool" onclick="openDialog('SCRIPT','⚙️','SCRIPT - Vault na naka-hash at auto-save, AI Voice na Tagalog, Sound Effects na gawa sa code, Fireworks na particles, Emoji Trail na sumusunod sa mouse, Dialog na mawawala pag click sa labas, Timer at Simulator na nagbabago talaga.')"><b>⚙️ SCRIPT - CLICK MO PARA SA DIALOG BOX!</b><br>Vault + AI Voice + Sound + Fireworks + Emoji Trail + Dialog + Timer + Simulator. Click mo para sa buong explain.</div>
+
+<div class="tool"><b>1. Nanogram - 500 Hayop, Level 500:</b> Patay monster → +3 Hollow Blocks → Buuin Nanogram na hayop → 1 hayop, 1 beses lang bubuin.</div>
+<div class="tool"><b>2. Crazy Menu - 100 Flavors, Level 1-100:</b> Iba-iba ulam kada level, 2 mins lang lutuin, pag hindi natapos, 1 putok, patay ka na, magiging Birkin ka na.</div>
+<div class="tool"><b>3. Car + Monopoly - Millions / Billions:</b> 10 Dices, Same tira = Bunot, May Bills na babayaran agad, pag nabili mo target car, Level Up.</div>
+<div class="tool"><b>4. Dog Bite Run - To Raccoon City:</b> Kinagat ka ng aso mo, nawala sya, takbo pa-Raccoon City, patayin zombies, hanapin Antidote, wag maging Stage 5 Birkin.</div>
+<div class="tool"><b>5. Violent Potion - Kong + 100 Spirits:</b> Patayin si Kong ng tulog, extract heart potion sa veins / arteries, kausapin 100 Spirits, pag pumayag saka sasama, hindi pilitin.</div>
+<div class="tool"><b>6. Chat - Delete + Publish Links:</b> Type → Autosave → Click message → Delete → Password → Tama = Save, Mali = Cancelled. Paste link → Publish → Infinity Likes, Views, Shares, Comments.</div>
+<div class="tool"><b>7. Weight / Sugar / CBC / Torres Farm:</b> Weight 30-100, Sweets, Diabetes at Cholesterol, Age 27, CBC, Limits kakain, Collapse, Torres Farm 1AM to 12PM no skips, Dialog Box na pag click sa labas mawawala, Fireworks at Christmas emojis na sumusunod sa mouse.</div>
+<div class="tool"><b>8. Vault - Saved + Delete Proof:</b> Auto Save = Locally Saved = Iisa lang. Kahit Refresh, Close, Offline, andun pa rin. Password naka-hash. Pag nag-delete ka, hindi burado, magiging Delete Proof pa rin.</div>
+</div>
+
+<!-- FAMILY -->
+<div id="family" class="section">
+<h2>👨‍👩‍👧 2. FAMILY NG AIs - HUNTIFYAI - CODING & DEVELOPMENT - 131 TOOLS</h2>
+<p style="font-size:12px">Yung link mo, HuntifyAI, directory sya ng 131 AI tools para sa coding. Hindi sila isang company lang, family sila — iba-iba pangalan, iba-iba trabaho, pero lahat pang-code. Eto yung pinaka-importante sa family, yung mga pwede mo gamitin pang-HTML lang, hindi Python.</p>
+<input id="aiSearch" placeholder="Search mo dito... Example: HTML, Claude, Cursor, Lovable..." oninput="filterAI()">
+<div id="aiList"></div>
+<div class="tool"><b>PAANO MO GAGAMITIN YUNG FAMILY NA TO?</b><br>
+- <b>Pang-HTML lang, 1 file:</b> Muse / Meta AI, ChatGPT, Claude, Gemini, Lovable, Bolt, v0, Replit<br>
+- <b>Pang-malaking project, multi-file:</b> Cursor, Claude Code, Codex, Copilot, Devin, Windsurf, Zed<br>
+- <b>Pang-libre, walang bayad:</b> DeepSeek, Qwen, Mistral, Z.ai, Manus (may free)<br>
+- <b>Pang-design muna bago code:</b> Figma, Gamma, Framer<br>
+- <b>Pang-review ng code mo:</b> CodeRabbit, Cody, Qodo<br>
+- <b>Pag ayaw mo ng Python:</b> Sabihin mo lagi <b>"HTML lang, 1 file lang, wag Python, wag React, wag Flask"</b> — kahit Qwen pa yan, HTML lang ibibigay nya pag sinabi mo yan.</div>
+<div class="tool"><b>LINK MO:</b> <a href="https://huntifyai.com/categories/group/coding-development" target="_blank" style="color:gold">https://huntifyai.com/categories/group/coding-development</a> — 131 tools, libre i-browse, walang registration. Pag may gusto ka dun, click mo, dadalhin ka sa official website nila.</div>
+</div>
+
+<!-- VAULT -->
+<div id="vault" class="section">
+<h2>🔒 3. VAULT - SAVED + DELETE PROOF</h2>
+<p style="font-size:12px">Saved = Patunay na ginawa mo. Delete = Patunay na dinelete mo, pero hindi burado. Parehas naka-save sa History Tab.</p>
+<textarea id="vaultInput" placeholder="Type mo dito... Example: Natutunan ko HTML CSS Script..."></textarea>
+<div style="margin:8px 0"><button onclick="vaultSave()">💾 SAVE</button><button class="red" onclick="vaultDelete()">🗑️ DELETE - PASSWORD</button><button class="gold" onclick="vaultRetrieve()">🔁 RETRIEVE - PASSWORD</button></div>
+<div id="vaultList">Walang laman pa.</div>
+</div>
+
+<!-- PROMPT -->
+<div id="prompt" class="section">
+<h2>✍️ 4. PROMPT BUILDER - TELEPATHY PROMPT - PARA PAREHAS KAYO NG INIISIP NI AI</h2>
+<p style="font-size:12px">Fill-up mo lang, tapos Generate, copy mo, paste mo sa kahit anong AI sa Family sa taas. Pag ginamit mo to, 95% parehas na kayo ng iniisip.</p>
+<label style="font-size:12px">Anong game / website gusto mo?</label><input id="pGame" placeholder="Example: Torres Farm, Crazy Menu, Vault...">
+<label style="font-size:12px">Anong level?</label><input id="pLevel" placeholder="Example: Level 1-100">
+<label style="font-size:12px">Anong timer?</label><input id="pTimer" placeholder="Example: 120 seconds">
+<label style="font-size:12px">Anong bawal?</label><input id="pBawal" placeholder="Example: Bawal Python, HTML lang. Bawal monopoly.">
+<label style="font-size:12px">Anong gusto mo na features?</label><input id="pFeatures" placeholder="Example: AI Voice, VR UI, Sound, Music, Fireworks, Dialog Box">
+<div style="text-align:center;margin:8px 0"><button class="gold" onclick="genPrompt()">✨ GENERATE TELEPATHY PROMPT KO!</button><button onclick="copyPrompt()">📋 COPY PROMPT</button></div>
+<div id="promptOut" style="background:#001a00;border:2px dashed #00ff00;border-radius:12px;padding:12px;font-size:13px;white-space:pre-wrap">Dito lalabas yung Telepathy Prompt mo...</div>
+</div>
+
+<!-- DIALOG -->
+<div id="dialogOverlay" onclick="if(event.target===this) closeDialog()">
+<div id="dialogBox">
+<button id="closeBtn" onclick="closeDialog()">X</button>
+<div id="dialogEmoji" style="font-size:60px">📚</div>
+<h2 id="dialogTitle">Title</h2>
+<p id="dialogText" style="font-size:13px;line-height:1.6;text-align:left"></p>
+<div style="margin:10px 0"><button class="green" onclick="markDoneDialog()">✅ TAPOS KO NA TO!</button><button class="gold" onclick="saveDialogToVault()">💾 SAVE TO VAULT</button><button onclick="speakDialog()">🗣️ AI VOICE</button><button class="pink" onclick="launchFireworks()">🎆 FIREWORKS!</button></div>
+<p style="font-size:11px">Click mo sa labas ng box para mawala yung dialog box!</p>
+</div>
+</div>
+
+<div id="passOverlay"><div id="passBox"><h2>Are you sure?</h2><p>Ilagay mo password. Ikaw lang nakakaalam.</p><input type="password" id="passInput" placeholder="Enter password..."><div style="margin:10px 0"><button onclick="checkPass()">✅ CONFIRM</button><button class="red" onclick="closePass()">❌ CANCEL</button></div><p id="passMsg" style="color:red"></p></div></div>
+<div id="toast"></div>
+<audio id="music" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+
+<script>
+let STORED_HASH=""; async function hashPass(p){let e=new TextEncoder().encode(p);let b=await crypto.subtle.digest('SHA-256',e);return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+(async()=>{ STORED_HASH=await hashPass("codegeas"); })();
+let synth=window.speechSynthesis;
+function speakAI(t){synth.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='fil-PH';u.rate=1.0;synth.speak(u);}
+function playSound(f){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.setValueAtTime(f,ctx.currentTime);o.start();g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.4);o.stop(ctx.currentTime+0.4);}catch(e){}}
+function playFireworksSound(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<5;i++){let o=ctx.createOscillator();let g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.setValueAtTime(400+Math.random()*1000,ctx.currentTime+i*0.15);o.start(ctx.currentTime+i*0.15);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+i*0.15+0.4);o.stop(ctx.currentTime+i*0.15+0.4);} }catch(e){}}
+function toast(t){let el=document.getElementById('toast');el.innerText=t;el.style.display='block';setTimeout(()=>el.style.display='none',3000);}
+function updateClock(){document.getElementById('clock').innerText=new Date().toLocaleString('en-PH',{timeZone:'Asia/Manila'});}
+setInterval(updateClock,1000); updateClock();
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));document.getElementById(id).classList.add('show');playSound(700);}
+function enterVR(){document.body.style.transform='perspective(800px) rotateY(10deg)';speakAI('VR mode! Nasa last website ka na!');toast("🥽 VR UI ON!");window.addEventListener('deviceorientation',e=>{let x=e.gamma||0;document.body.style.transform=`perspective(800px) rotateY(${x*0.3}deg)`;});}
+function toggleMusic(){let m=document.getElementById('music');if(m.paused){m.play();toast("🎵 Music ON!");}else{m.pause();toast("🎵 Music OFF!");}}
+function downloadFile(){let html=document.documentElement.outerHTML;let blob=new Blob([html],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();toast("Downloaded!");}
+
+// FIREWORKS
+let canvas=document.getElementById('fireworksCanvas');let ctx=canvas.getContext('2d');canvas.width=innerWidth;canvas.height=innerHeight;let particles=[];
+function launchFireworks(){playFireworksSound();for(let k=0;k<5;k++){let x=Math.random()*canvas.width;let y=Math.random()*canvas.height*0.5;let colors=['#ff0000','#00ff00','#ffcc00','#00aaff','#ff00ff','#ffffff'];let col=colors[Math.floor(Math.random()*colors.length)];for(let i=0;i<60;i++){let a=Math.random()*Math.PI*2;let s=Math.random()*6+1;particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color:col});}}toast("🎆 FIREWORKS!");}
+function animateFire(){ctx.clearRect(0,0,canvas.width,canvas.height);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.life-=0.015;ctx.globalAlpha=p.life;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;requestAnimationFrame(animateFire);}
+animateFire();
+let emojis=['🎄','🎅','❄️','⭐','🎁','🔔','🦌','⛄','✨','🍬'];let lastTrail=0;
+document.addEventListener('mousemove',e=>{let now=Date.now();if(now-lastTrail<80) return;lastTrail=now;let el=document.createElement('div');el.className='emojiTrail';el.innerText=emojis[Math.floor(Math.random()*emojis.length)];el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';document.body.appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transform='translateY(-30px)';},100);setTimeout(()=>{el.remove();},900);if(Math.random()<0.08) launchFireworks();});
+
+// DIALOG
+let currentDialog=null, doneCount=0;
+function openDialog(title,emoji,text){currentDialog={title:title,text:text};document.getElementById('dialogEmoji').innerText=emoji;document.getElementById('dialogTitle').innerText=title;document.getElementById('dialogText').innerText=text;document.getElementById('dialogOverlay').style.display='flex';launchFireworks();speakAI(title);}
+function closeDialog(){document.getElementById('dialogOverlay').style.display='none';}
+function markDoneDialog(){if(currentDialog){doneCount++;document.getElementById('doneCount').innerText=doneCount;toast("✅ Tapos mo na!");saveVaultItem(`TAPOS: ${currentDialog.title}`);closeDialog();launchFireworks();}}
+function saveDialogToVault(){if(currentDialog){saveVaultItem(`${currentDialog.title} - ${currentDialog.text}`);toast("💾 Na-save sa Vault!");}}
+function speakDialog(){if(currentDialog) speakAI(currentDialog.text);}
+
+// FAMILY OF AIs - FROM HUNTIFYAI LINK
+let family=[
+{name:"Muse / Meta AI",type:"HTML lang, 1 file",desc:"Dito ka ngayon. Pag sinabi mo HTML lang, HTML lang talaga. Libre, pang-website, pang-Vault.",html:true},
+{name:"ChatGPT",type:"HTML lang, 1 file",desc:"Pinaka-sikat sa text to HTML. Pag sinabi mo HTML lang, HTML lang.",html:true},
+{name:"Claude / Claude Code",type:"HTML + Multi-file",desc:"Pinaka-maganda sa mahabang HTML, hindi putol. Claude Code, pang-terminal, pang-multi-file.",html:true},
+{name:"Gemini / Gemini CLI",type:"HTML lang + Search",desc:"Google. May search + code. Gemini CLI, pang-terminal.",html:true},
+{name:"Copilot / GitHub Copilot",type:"Pair Programmer",desc:"GitHub + OpenAI. Inline completion, chat, pull request review. $10/mo, may free.",html:false},
+{name:"Cursor",type:"AI-first Editor",desc:"Fork ng VS Code. Tab, Composer multi-file, codebase-aware. $20/mo, may free.",html:false},
+{name:"Codex",type:"Cloud Agent",desc:"OpenAI cloud agent. Terminal CLI, cloud agent sa ChatGPT, GitHub reviewer. Nagko-code, nagte-test, nag-o-open ng PR.",html:false},
+{name:"Qwen",type:"HTML pag sinabi mo HTML lang",desc:"Alibaba. Open + commercial. Pag sinabi mo lang 'gawa ka ng game', minsan Python sya. Sabihin mo 'HTML lang, wag Python' para HTML lang.",html:true},
+{name:"Mistral / Le Chat",type:"Open-weight",desc:"European AI lab. Mistral 7B, Mixtral, Mistral Large. Le Chat + API.",html:true},
+{name:"DeepSeek",type:"Libre, Reasoning",desc:"Chinese AI lab. DeepSeek-V3 + R1. Free chat, reasoning mode, low-cost API. Pag sinabi mo HTML lang, HTML lang.",html:true},
+{name:"Replit",type:"Browser IDE + HTML",desc:"Browser IDE, AI agent na gumagawa ng full-stack web apps from natural language. Libre, $25/mo upgrade.",html:true},
+{name:"Lovable",type:"HTML lang, App Builder",desc:"Turn chat + screenshot into working web app, GitHub sync, 1-click deploy. $25/mo, may free.",html:true},
+{name:"Bolt.new",type:"HTML lang, App Builder",desc:"StackBlitz. Prompt, run, edit, deploy full-stack web apps sa browser.",html:true},
+{name:"v0",type:"HTML / React UI",desc:"Vercel. Prompt to React, Next.js, Tailwind components. Pang-UI lang talaga.",html:true},
+{name:"Figma",type:"Design muna bago code",desc:"Collaborative design. Design interface, prototype, hand off to developers. Libre.",html:false},
+{name:"Gamma",type:"Design / Presentation",desc:"AI design platform para sa presentations, websites, documents.",html:false},
+{name:"Windsurf",type:"AI Editor",desc:"Codeium. Cascade, Flows, deep repo awareness. $15/mo, may free.",html:false},
+{name:"Zed",type:"High-performance Editor",desc:"Rust, multiplayer editor. AI agents, predictions, debuggers. $20/mo.",html:false},
+{name:"Manus",type:"AI Agent",desc:"Hindi lang sagot, gumagawa ng tasks, slides, websites, desktop apps.",html:true},
+{name:"Devin",type:"Autonomous Engineer",desc:"Cognition Labs. Plans, edits, runs commands, iterates sa sandbox nya.",html:false},
+{name:"CodeRabbit",type:"Code Review",desc:"AI code review, summaries, line-level suggestions, security feedback sa PR.",html:false},
+{name:"Dify",type:"LLM App Platform",desc:"Open-source. Visual workflow, agent orchestration, RAG, prompt management.",html:false},
+{name:"Warp",type:"AI Terminal",desc:"Modern AI-powered terminal para sa macOS, Linux, Windows.",html:false},
+{name:"Framer",type:"Design to Website",desc:"Design + publish website, walang code masyado.",html:true},
+{name:"JetBrains / Junie",type:"IDE + AI",desc:"IntelliJ, PyCharm, WebStorm, etc. May Junie AI agent + AI Assistant.",html:false},
+{name:"OpenAI",type:"Family - GPT, DALL·E, Sora",desc:"Research lab, ChatGPT, APIs, enterprise products.",html:true},
+];
+function renderAI(list){let el=document.getElementById('aiList');el.innerHTML='';list.forEach(ai=>{el.innerHTML+=`<div class="aiCard" onclick="openDialog('${ai.name}','🤖','${ai.name} - ${ai.type}. ${ai.desc} Galing sa HuntifyAI link mo: huntifyai.com/categories/group/coding-development - 131 tools. Pag gusto mo gamitin to pang-HTML lang, sabihin mo: HTML lang, 1 file lang, wag Python.')"><b>${ai.name} — ${ai.type} ${ai.html?'✅ HTML LANG PWEDE':''}</b><br><small>${ai.desc}</small></div>`;});}
+function filterAI(){let q=document.getElementById('aiSearch').value.toLowerCase();let f=family.filter(a=>a.name.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q)||a.type.toLowerCase().includes(q));renderAI(f);}
+renderAI(family);
+
+// VAULT
+function loadVault(){try{return JSON.parse(localStorage.getItem('last_vault')||'{"items":[]}')}catch(e){return {items:[]}}}
+function saveVaultState(s){localStorage.setItem('last_vault',JSON.stringify(s));localStorage.setItem('last_backup',JSON.stringify(s));}
+let vault=loadVault(), vaultAction=null, vaultId=null;
+function saveVaultItem(text){vault.items.push({id:Date.now(),text:text,time:new Date().toISOString(),deleted:false});saveVaultState(vault);renderVault();}
+function renderVault(){let list=document.getElementById('vaultList');list.innerHTML='';vault.items.forEach(it=>{list.innerHTML+=`<div style="background:#222;padding:8px;border-radius:10px;margin:4px;font-size:12px">${it.deleted?'🗑️ DELETE PROOF - ':'✅ SAVE PROOF - '}${it.text}<br><small>${new Date(it.time).toLocaleString()}</small></div>`;});if(vault.items.length===0) list.innerHTML='Walang laman pa.';}
+function vaultSave(){let t=document.getElementById('vaultInput').value.trim();if(!t){toast("Type ka muna!");return;}vault.items.push({id:Date.now(),text:t,time:new Date().toISOString(),deleted:false});saveVaultState(vault);document.getElementById('vaultInput').value='';renderVault();toast("✅ SAVE PROOF!");}
+function vaultDelete(){if(vault.items.length===0){toast("Walang i-delete!");return;}vaultAction='delete';vaultId=vault.items[vault.items.length-1].id;openPass();}
+function vaultRetrieve(){if(vault.items.length===0){toast("Walang i-retrieve!");return;}vaultAction='retrieve';vaultId=vault.items[vault.items.length-1].id;openPass();}
+function openPass(){document.getElementById('passOverlay').style.display='flex';document.getElementById('passInput').onkeydown=(e)=>{if(e.key==='Enter') checkPass();};}
+async function checkPass(){let h=await hashPass(document.getElementById('passInput').value);if(h!==STORED_HASH){document.getElementById('passMsg').innerText="❌ Wrong password! Cancelled!";return;}let it=vault.items.find(x=>x.id===vaultId);if(vaultAction==='delete') it.deleted=true;else it.deleted=false;saveVaultState(vault);closePass();renderVault();}
+function closePass(){document.getElementById('passOverlay').style.display='none';}
+renderVault();
+setInterval(()=>{saveVaultState(vault);},5000);
+
+// PROMPT BUILDER
+function genPrompt(){let game=document.getElementById('pGame').value||"Torres Farm";let level=document.getElementById('pLevel').value||"Level 1-100";let timer=document.getElementById('pTimer').value||"120 seconds";let bawal=document.getElementById('pBawal').value||"Bawal Python, HTML lang";let feats=document.getElementById('pFeatures').value||"AI Voice, VR UI, Sound, Music, Fireworks, Dialog Box";let prompt=`Gawa ka ng interactive website, 1 file lang, HTML, na ganito:\n\nGAME: ${game}\nLEVEL: ${level}\nTIMER: ${timer}\nBAWAL: ${bawal}\nFEATURES: ${feats}\n\nRULES:\n- 1 file lang, HTML lang, wag Python, wag React, wag Flask. Save as index.html.\n- Tagalog yung salita, pero pwede English yung title\n- May buttons na malaki, pang-mobile\n- May AI Voice, VR UI, Sound Effects, Music, Fireworks, Dialog Box na pag click sa labas mawawala\n- Password ko codegeas, pero naka-hash lang, hindi plain text\n- Auto Save = Locally Saved = Iisa lang, kahit Refresh, Close, Offline, andun pa rin\n- Pag mali password, cancelled. Pag tama, matic save.\n- Pag nag-delete ako ng tama password, hindi mawawala, magiging Delete Proof pa rin.\n\nGawin mo na ngayon, buong code, wag mo putulin.`;document.getElementById('promptOut').innerText=prompt;toast("✅ Na-generate na!");}
+function copyPrompt(){navigator.clipboard.writeText(document.getElementById('promptOut').innerText).then(()=>toast("Copied! Paste mo sa kahit anong AI sa Family!"));}
+</script>
+</body></html>
